@@ -65,7 +65,7 @@ print(model.with_structured_output(City).invoke("Which city has the Eiffel Tower
 
 MiniMax models can call tools, but they don't always follow a forced `tool_choice`. Structured output relies on one, so pick another model when every reply must match the schema.
 
-With Nemotron models, force a tool by its name (`tool_choice="get_weather"`). With `tool_choice="any"` they can repeat the same call.
+With Nemotron models and several tools, name the tool when you know which one you need (`tool_choice="get_weather"`). With `tool_choice="any"`, a call can use more tokens.
 
 ## Agents with LangGraph
 
