@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-qubrid"
+version = "0.1.0"
+description = "LangChain chat model for Qubrid AI: GPT-OSS, Nemotron, Qwen, DeepSeek, GLM, Kimi, and MiniMax models"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Qubrid AI" }]
+keywords = ["langchain", "langgraph", "qubrid", "llm", "chat model", "inference"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "langchain-core>=1.0,<2.0",
+    "langchain-openai>=1.0,<2.0",
+]
+
+[project.urls]
+Homepage = "https://www.qubrid.com"
+Documentation = "https://github.com/QubridAI-Inc/langchain-qubrid#readme"
+Repository = "https://github.com/QubridAI-Inc/langchain-qubrid"
+Models = "https://www.qubrid.com/models"
+
+[dependency-groups]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-socket>=0.7", "langchain-tests>=1.0,<2.0", "langgraph>=1.0,<2.0"]
+lint = ["ruff>=0.9", "mypy>=1.13"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_qubrid"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_qubrid", "tests", "README.md", "LICENSE"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "D"]
+
+[tool.mypy]
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
